@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .bg { fill: #0F0F0E; }
+      .paper { fill: #F5F1EA; }
+      .rust { fill: #FF4B1F; }
+      .display { font-family: Georgia, serif; font-weight: 400; }
+      .mono { font-family: ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="630"/>
+  <circle class="rust" cx="80" cy="80" r="8"/>
+  <text class="display paper" x="110" y="92" font-size="32">Conduit</text>
+  <text class="mono rust" x="80" y="180" font-size="16" letter-spacing="3">CATALOG OPS — EST. 2026</text>
+  <text class="display paper" x="80" y="280" font-size="88">Your catalog is</text>
+  <text class="display rust" x="80" y="380" font-size="88" font-style="italic">worth more</text>
+  <text class="display paper" x="80" y="480" font-size="88">than your site shows.</text>
+  <line x1="80" y1="540" x2="1120" y2="540" stroke="#F5F1EA" stroke-opacity="0.2" stroke-width="1"/>
+  <text class="mono paper" x="80" y="580" font-size="18" fill-opacity="0.7">14 DAYS &#xB7; $3,500 FLAT &#xB7; USECONDUIT.COM</text>
+</svg>

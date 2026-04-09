@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0f0f0e;
+  --paper: #f5f1ea;
+  --paper-dim: #ebe5d8;
+  --rust: #ff4b1f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--rust);
+  color: var(--ink);
+}
+
+/* Grain overlay — fixed position, very subtle */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+  animation: grain 8s steps(10) infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* Hairline rule animation trigger */
+.hairline-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.hairline-rule.in-view {
+  animation: drawLine 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes drawLine {
+  to { transform: scaleX(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Display utilities — Fraunces with italic variant */
+.display-italic {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+}
+
+/* Mono-caps label */
+.label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Paper section — light background swap */
+.paper-section {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.paper-section ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Link underline crawl */
+.crawl-link {
+  position: relative;
+  display: inline-block;
+}
+.crawl-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: scaleX(1);
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.crawl-link:hover::after {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Button — rust accent with inverted hover */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.75rem;
+  background: var(--rust);
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid var(--rust);
+  transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--rust);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.75rem;
+  background: transparent;
+  color: var(--paper);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid var(--paper);
+  transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.paper-section .btn-secondary {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.paper-section .btn-secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Hairline utilities */
+.hr-thin {
+  height: 1px;
+  background: rgba(245, 241, 234, 0.12);
+  width: 100%;
+}
+.paper-section .hr-thin {
+  background: rgba(15, 15, 14, 0.12);
+}
+
+/* Arrow SVG */
+.arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
