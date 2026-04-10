@@ -54,7 +54,7 @@ export default function FAQ() {
 
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal delay={120} className="md:col-span-4">
-            <h2 className="font-display text-display-lg tracking-tight sticky top-32">
+            <h2 className="font-display text-display-lg tracking-tight md:sticky md:top-32">
               Questions
               <br />
               <span className="display-italic">worth asking.</span>
